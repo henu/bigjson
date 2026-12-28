@@ -50,7 +50,7 @@ class FileReader:
                 self._get()
                 num += b'.' + self._get()
                 if num[-1] not in b'01234567890':
-                    raise Exception(u'Expected digit after dot! Position {}'.format(self.readbuf_read))
+                    raise Exception(u'Expected digit after dot! Position {}'.format(self._tell_read_pos()))
                 while self._peek() in b'0123456789':
                     num += self._get()
                 num = float(num)
@@ -121,7 +121,7 @@ class FileReader:
                             u_string += b'\\u'
                         string += u_string.decode('unicode_escape').encode('utf-16', 'surrogatepass').decode('utf-16').encode('utf-8')
                     else:
-                        raise Exception(u'Unexpected \\{} in backslash encoding! Position {}'.format(c.decode('utf-8'), self.readbuf_read - 1))
+                        raise Exception(u'Unexpected \\{} in backslash encoding! Position {}'.format(c.decode('utf-8'), self._tell_read_pos() - 1))
 
                 else:
                     string += c
@@ -146,7 +146,7 @@ class FileReader:
 
         c = self._peek()
 
-        raise Exception(u'Unexpected bytes! Value \'{}\' Position {}'.format(c.decode('utf-8'), self.readbuf_read))
+        raise Exception(u'Unexpected bytes! Value \'{}\' Position {}'.format(c.decode('utf-8'), self._tell_read_pos()))
 
     def _skip_whitespace(self):
         while True:
