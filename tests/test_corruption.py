@@ -54,3 +54,10 @@ class TestCorruption(TestCase):
 
         self.assertEqual(e.exception.args[0], "Expected digit after dot! Position 21")
 
+
+class TestCorruptionSmallBuffer(TestCorruption):
+
+    def setUp(self):
+        reader = bigjson.FileReader
+        self.addCleanup(setattr, reader, '_READBUF_CHUNK_SIZE', reader._READBUF_CHUNK_SIZE)
+        reader._READBUF_CHUNK_SIZE = 10
